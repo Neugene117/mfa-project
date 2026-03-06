@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MFA System Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>MFA System</span>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-server"></i>
+                    <span>Equipment</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-tools"></i>
+                    <span>Maintenance</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-calendar-check"></i>
+                    <span>Schedules</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>Breakdowns</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-folder"></i>
+                    <span>Categories</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Locations</span>
+                </a>
+                <div class="nav-separator"></div>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-users"></i>
+                    <span>Users</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-lock"></i>
+                    <span>Roles</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="logout-btn" onclick="logout(event)">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Navbar -->
+            <nav class="top-navbar">
+                <div class="navbar-left">
+                    <h1 class="page-title">Dashboard Overview</h1>
+                </div>
+
+                <div class="navbar-right">
+                    <button class="navbar-icon">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </button>
+
+                    <div class="user-profile">
+                        <img src="https://via.placeholder.com/40" alt="Admin" class="profile-image">
+                        <div class="profile-info">
+                            <span class="username" id="usernameDisplay">admin</span>
+                            <span class="user-role">Administrator</span>
+                        </div>
+                        <button class="profile-dropdown" id="profileDropdown">
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Content Area -->
+            <div class="content">
+                <!-- Welcome Banner -->
+                <div class="welcome-banner">
+                    <div class="banner-content">
+                        <h2>Welcome!</h2>
+                        <p>You have successfully authenticated with multi-factor authentication.</p>
+                    </div>
+                    <div class="banner-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                </div>
+
+                <!-- Statistics Grid -->
+                <div class="statistics-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon red">
+                            <i class="fas fa-server"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number">1,248</div>
+                            <div class="stat-label">Total Equipment</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon orange">
+                            <i class="fas fa-wrench"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number">38</div>
+                            <div class="stat-label">Active Maintenance</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon danger">
+                            <i class="fas fa-exclamation-circle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number">12</div>
+                            <div class="stat-label">Active Breakdowns</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon blue">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number">156</div>
+                            <div class="stat-label">System Users</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon purple">
+                            <i class="fas fa-folder"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number">42</div>
+                            <div class="stat-label">Categories</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon teal">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number">28</div>
+                            <div class="stat-label">Locations</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon indigo">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number">64</div>
+                            <div class="stat-label">Upcoming Schedules</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon green">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number">24</div>
+                            <div class="stat-label">Completed Today</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Security Overview Section -->
+                <div class="security-section">
+                    <h3 class="section-title">Security & Account Overview</h3>
+
+                    <div class="security-grid">
+                        <!-- Column 1: Account Information -->
+                        <div class="security-card">
+                            <h4 class="card-title">
+                                <i class="fas fa-user"></i>
+                                Account Information
+                            </h4>
+                            <div class="account-info">
+                                <div class="info-item">
+                                    <span class="info-label">Username</span>
+                                    <span class="info-value" id="infoUsername">admin</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Email</span>
+                                    <span class="info-value" id="infoEmail">admin@system.com</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Account Created</span>
+                                    <span class="info-value" id="infoCreated">March 5, 2026</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">2FA Status</span>
+                                    <span class="info-value status-enabled">
+                                        <i class="fas fa-check-circle"></i> Enabled
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Column 2: Security Overview -->
+                        <div class="security-card">
+                            <h4 class="card-title">
+                                <i class="fas fa-shield-alt"></i>
+                                Security Status
+                            </h4>
+                            <div class="security-checks">
+                                <div class="check-item">
+                                    <div class="check-icon">
+                                        <i class="fas fa-check"></i>
+                                    </div>
+                                    <div class="check-text">
+                                        <span class="check-title">Password Protection</span>
+                                        <span class="check-desc">Strong bcrypt hashing</span>
+                                    </div>
+                                </div>
+
+                                <div class="check-item">
+                                    <div class="check-icon">
+                                        <i class="fas fa-check"></i>
+                                    </div>
+                                    <div class="check-text">
+                                        <span class="check-title">2FA Enabled</span>
+                                        <span class="check-desc">Email-based OTP verification</span>
+                                    </div>
+                                </div>
+
+                                <div class="check-item">
+                                    <div class="check-icon">
+                                        <i class="fas fa-check"></i>
+                                    </div>
+                                    <div class="check-text">
+                                        <span class="check-title">Session Security</span>
+                                        <span class="check-desc">Secure session management</span>
+                                    </div>
+                                </div>
+
+                                <div class="check-item">
+                                    <div class="check-icon">
+                                        <i class="fas fa-check"></i>
+                                    </div>
+                                    <div class="check-text">
+                                        <span class="check-title">Rate Limiting</span>
+                                        <span class="check-desc">Brute-force protection enabled</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Column 3: Authentication Flow -->
+                        <div class="security-card">
+                            <h4 class="card-title">
+                                <i class="fas fa-lock"></i>
+                                Authentication Flow
+                            </h4>
+                            <div class="auth-flow">
+                                <div class="flow-step completed">
+                                    <div class="step-number">1</div>
+                                    <div class="step-content">
+                                        <span class="step-title">Password Authentication</span>
+                                        <span class="step-desc">Username & password verified</span>
+                                    </div>
+                                </div>
+
+                                <div class="flow-connector"></div>
+
+                                <div class="flow-step completed">
+                                    <div class="step-number">2</div>
+                                    <div class="step-content">
+                                        <span class="step-title">Email OTP Verification</span>
+                                        <span class="step-desc">6-digit code sent to email</span>
+                                    </div>
+                                </div>
+
+                                <div class="flow-connector"></div>
+
+                                <div class="flow-step completed">
+                                    <div class="step-number">3</div>
+                                    <div class="step-content">
+                                        <span class="step-title">Session Created</span>
+                                        <span class="step-desc">Secure session established</span>
+                                    </div>
+                                </div>
+
+                                <div class="flow-connector"></div>
+
+                                <div class="flow-step completed">
+                                    <div class="step-number">4</div>
+                                    <div class="step-content">
+                                        <span class="step-title">Authenticated</span>
+                                        <span class="step-desc">Full access granted</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="recent-activity">
+                    <h3 class="section-title">Recent Activity</h3>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <div class="activity-icon success">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="activity-content">
+                                <span class="activity-title">Successfully logged in via email OTP</span>
+                                <span class="activity-time">Just now</span>
+                            </div>
+                        </div>
+
+                        <div class="activity-item">
+                            <div class="activity-icon info">
+                                <i class="fas fa-user-check"></i>
+                            </div>
+                            <div class="activity-content">
+                                <span class="activity-title">Profile information updated</span>
+                                <span class="activity-time">2 hours ago</span>
+                            </div>
+                        </div>
+
+                        <div class="activity-item">
+                            <div class="activity-icon warning">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div class="activity-content">
+                                <span class="activity-title">2FA authentication enabled</span>
+                                <span class="activity-time">5 days ago</span>
+                            </div>
+                        </div>
+
+                        <div class="activity-item">
+                            <div class="activity-icon success">
+                                <i class="fas fa-key"></i>
+                            </div>
+                            <div class="activity-content">
+                                <span class="activity-title">Password changed successfully</span>
+                                <span class="activity-time">2 weeks ago</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/js/dashboard.js"></script>
+</body>
+</html>

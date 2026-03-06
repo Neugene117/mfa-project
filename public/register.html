@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MFA Registration - Secure Account Creation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/mfa-split-login.css">
+</head>
+<body class="login-page">
+    <div class="auth-container">
+        <div class="login-card">
+            <!-- Left Section: Registration Form -->
+            <div class="login-form-section">
+                <!-- Initial Registration Form -->
+                <div id="registrationFormSection">
+                    <div class="form-header">
+                        <div class="lock-icon">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <h1>Create Account</h1>
+                        <p class="subtitle">Secure Registration with 2FA Setup</p>
+                    </div>
+
+                    <form id="registerForm" class="login-form">
+                        <!-- Username Input -->
+                        <div class="form-group">
+                            <div class="input-wrapper">
+                                <span class="input-icon">
+                                    <i class="fas fa-user"></i>
+                                </span>
+                                <input 
+                                    type="text" 
+                                    id="username" 
+                                    name="username" 
+                                    placeholder="Choose a username"
+                                    required
+                                    minlength="3"
+                                    maxlength="20"
+                                    pattern="[a-zA-Z0-9_]+"
+                                    autocomplete="username"
+                                >
+                            </div>
+                            <small class="input-helper">Alphanumeric characters and underscores only (3-20 chars)</small>
+                            <span class="error-message" id="usernameError"></span>
+                        </div>
+
+                        <!-- Email Input -->
+                        <div class="form-group">
+                            <div class="input-wrapper">
+                                <span class="input-icon">
+                                    <i class="fas fa-envelope"></i>
+                                </span>
+                                <input 
+                                    type="email" 
+                                    id="email" 
+                                    name="email" 
+                                    placeholder="Enter your email"
+                                    required
+                                    autocomplete="email"
+                                >
+                            </div>
+                            <span class="error-message" id="emailError"></span>
+                        </div>
+
+                        <!-- Password Input -->
+                        <div class="form-group">
+                            <div class="input-wrapper">
+                                <span class="input-icon">
+                                    <i class="fas fa-lock"></i>
+                                </span>
+                                <input 
+                                    type="password" 
+                                    id="password" 
+                                    name="password" 
+                                    placeholder="Password (minimum 8 characters)"
+                                    required
+                                    minlength="8"
+                                    autocomplete="new-password"
+                                >
+                                <button type="button" class="toggle-password-btn" id="togglePasswordBtn1">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <small class="input-helper">
+                                Password strength: <span id="passwordStrength" class="strength-indicator">Weak</span>
+                            </small>
+                            <span class="error-message" id="passwordError"></span>
+                        </div>
+
+                        <!-- Confirm Password Input -->
+                        <div class="form-group">
+                            <div class="input-wrapper">
+                                <span class="input-icon">
+                                    <i class="fas fa-lock"></i>
+                                </span>
+                                <input 
+                                    type="password" 
+                                    id="confirmPassword" 
+                                    name="confirmPassword" 
+                                    placeholder="Confirm password"
+                                    required
+                                    minlength="8"
+                                    autocomplete="new-password"
+                                >
+                                <button type="button" class="toggle-password-btn" id="togglePasswordBtn2">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <span class="error-message" id="confirmPasswordError"></span>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="sign-in-btn">
+                            <span id="submitText">CREATE ACCOUNT</span>
+                            <span id="submitSpinner" class="spinner" style="display: none;">
+                                <i class="fas fa-spinner fa-spin"></i>
+                            </span>
+                        </button>
+
+                        <!-- Form Message -->
+                        <div class="form-message" id="registerMessage"></div>
+                    </form>
+
+                    <div class="form-footer">
+                        <p>Already have an account? <a href="/login.html">Login here</a></p>
+                    </div>
+                </div>
+
+                <!-- Email OTP Verification Section -->
+                <div id="otpVerificationSection" style="display: none;">
+                    <div class="form-header">
+                        <div class="lock-icon">
+                            <i class="fas fa-envelope-open"></i>
+                        </div>
+                        <h1>Verify Email</h1>
+                        <p class="subtitle">Enter the code sent to your email</p>
+                    </div>
+
+                    <!-- Credentials QR Code -->
+                    <div id="credentialsQRDisplay" style="display: none; margin-bottom: 25px;">
+                        <div class="qr-box">
+                            <h3><i class="fas fa-qrcode"></i> Your Credentials Barcode</h3>
+                            <p>Scan this QR code to quickly access your login credentials:</p>
+                            <div class="qr-image-container">
+                                <img id="credentialsQRImage" src="" alt="Credentials QR Code">
+                            </div>
+                            <p class="qr-helper">
+                                <strong>How to use:</strong> Open any QR code reader app → Scan → View your username and password
+                            </p>
+                            <div class="qr-success-note">
+                                <i class="fas fa-check-circle"></i> This barcode has been securely sent to your email as well.
+                            </div>
+                        </div>
+                    </div>
+
+                    <form id="otpForm" class="login-form">
+                        <div class="form-group">
+                            <div class="input-wrapper">
+                                <span class="input-icon">
+                                    <i class="fas fa-keyboard"></i>
+                                </span>
+                                <input 
+                                    type="text" 
+                                    id="otpCode" 
+                                    name="otp" 
+                                    placeholder="000000"
+                                    maxlength="6"
+                                    pattern="\d{6}"
+                                    required
+                                    inputmode="numeric"
+                                >
+                            </div>
+                            <small class="input-helper">6-digit code sent to your email</small>
+                            <span class="error-message" id="otpError"></span>
+                        </div>
+
+                        <button type="submit" class="sign-in-btn">
+                            <span id="otpSubmitText">VERIFY OTP</span>
+                            <span id="otpSubmitSpinner" class="spinner" style="display: none;">
+                                <i class="fas fa-spinner fa-spin"></i>
+                            </span>
+                        </button>
+
+                        <div class="form-message" id="otpMessage"></div>
+                    </form>
+
+                    <div class="otp-timer">
+                        <p><i class="fas fa-hourglass-end"></i> OTP expires in <strong><span id="timerMinutes">10</span>:<span id="timerSeconds">00</span></strong></p>
+                    </div>
+
+                    <div class="divider-text">or</div>
+
+                    <button type="button" class="sign-in-btn secondary" id="resendBtn">
+                        <i class="fas fa-redo"></i> RESEND OTP
+                    </button>
+
+                    <div class="info-box">
+                        <p><i class="fas fa-lightbulb"></i> <strong>Tip:</strong> If you don't see the email, check your spam/junk folder.</p>
+                    </div>
+                </div>
+
+                <!-- TOTP QR Code Section -->
+                <div id="qrCodeSection" style="display: none;">
+                    <div class="form-header">
+                        <div class="lock-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h1>Setup Authenticator</h1>
+                        <p class="subtitle">Scan with your authenticator app</p>
+                    </div>
+
+                    <div class="qr-setup-container">
+                        <div class="qr-box">
+                            <h3><i class="fas fa-qrcode"></i> Scan this QR code</h3>
+                            <p>Use Google Authenticator, Microsoft Authenticator, or Authy:</p>
+                            <div class="qr-image-container">
+                                <img id="qrCode" src="" alt="TOTP QR Code">
+                            </div>
+                        </div>
+
+                        <div class="divider-text">or</div>
+
+                        <div class="manual-entry-box">
+                            <h3><i class="fas fa-keyboard"></i> Enter manually</h3>
+                            <div class="secret-code-container">
+                                <code id="manualEntry"></code>
+                                <button type="button" class="btn-copy-icon" id="copyBtn" title="Copy to clipboard">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="info-box warning">
+                            <p><i class="fas fa-exclamation-triangle"></i> <strong>Important:</strong> Save this code in a secure location. You'll need it for account recovery.</p>
+                        </div>
+
+                        <a href="/login.html" class="sign-in-btn">
+                            <i class="fas fa-check"></i> SETUP COMPLETE - GO TO LOGIN
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Right Section: Information Panel -->
+            <div class="info-section">
+                <div class="info-content">
+                    <h2>Secure Your Account</h2>
+                    <p class="info-description">
+                        Create an account with multi-factor authentication enabled. Protect your access with industry-leading security features and keep your data safe.
+                    </p>
+
+                    <div class="security-features">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-lock"></i>
+                            </div>
+                            <div class="feature-text">
+                                <h4>Strong Encryption</h4>
+                                <p>Your password is hashed with bcrypt</p>
+                            </div>
+                        </div>
+
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <div class="feature-text">
+                                <h4>2FA Authentication</h4>
+                                <p>Time-based OTP with your authenticator</p>
+                            </div>
+                        </div>
+
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="feature-text">
+                                <h4>Email Verification</h4>
+                                <p>Verify your email before account activation</p>
+                            </div>
+                        </div>
+
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div class="feature-text">
+                                <h4>Account Recovery</h4>
+                                <p>Secure backup codes for account access</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-info" style="margin-top: 40px;">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-details">
+                                <span class="contact-label">Questions?</span>
+                                <a href="mailto:admin@system.com">admin@system.com</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/register.js"></script>
+</body>
+</html>

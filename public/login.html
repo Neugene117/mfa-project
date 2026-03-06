@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MFA Login - Secure Authentication System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/mfa-split-login.css">
+</head>
+<body class="login-page">
+    <div class="auth-container">
+        <div class="login-card">
+            <!-- Left Section: Login Form -->
+            <div class="login-form-section">
+                <div class="form-header">
+                    <div class="lock-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <h1>MFA Login</h1>
+                    <p class="subtitle">Secure Authentication System</p>
+                </div>
+
+                <form id="loginForm" class="login-form">
+                    <!-- Username Input -->
+                    <div class="form-group">
+                        <div class="input-wrapper">
+                            <span class="input-icon">
+                                <i class="fas fa-user"></i>
+                            </span>
+                            <input 
+                                type="text" 
+                                id="username" 
+                                name="username" 
+                                placeholder="Username or Email"
+                                required
+                                autocomplete="username"
+                            >
+                        </div>
+                        <span class="error-message" id="usernameError"></span>
+                    </div>
+
+                    <!-- Password Input -->
+                    <div class="form-group">
+                        <div class="input-wrapper">
+                            <span class="input-icon">
+                                <i class="fas fa-lock"></i>
+                            </span>
+                            <input 
+                                type="password" 
+                                id="password" 
+                                name="password" 
+                                placeholder="Password"
+                                required
+                                autocomplete="current-password"
+                            >
+                            <button type="button" class="toggle-password-btn" id="togglePasswordBtn">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <span class="error-message" id="passwordError"></span>
+                    </div>
+
+                    <!-- Forgot Password Link -->
+                    <div class="forgot-password">
+                        <a href="#forgot">Forgot your password?</a>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="sign-in-btn">
+                        <span id="submitText">SIGN IN</span>
+                        <span id="submitSpinner" class="spinner" style="display: none;">
+                            <i class="fas fa-spinner fa-spin"></i>
+                        </span>
+                    </button>
+
+                    <!-- Form Message -->
+                    <div class="form-message" id="message"></div>
+                </form>
+
+                <div class="form-footer">
+                    <p>Don't have an account? <a href="/register.html">Register here</a></p>
+                </div>
+            </div>
+
+            <!-- Right Section: Information Panel -->
+            <div class="info-section">
+                <div class="info-content">
+                    <h2>New to MFA System?</h2>
+                    <p class="info-description">
+                        Contact your system administrator to create an account and start using secure multi-factor authentication to protect your access and manage your account safely.
+                    </p>
+
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-details">
+                                <span class="contact-label">Email</span>
+                                <a href="mailto:admin@system.com">admin@system.com</a>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="contact-details">
+                                <span class="contact-label">Phone</span>
+                                <a href="tel:+250785750117">+250 785 750 117</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,600 @@
+/* ============================================================================
+   OTP PAGE SPECIFIC STYLES
+   Timer, help section, and additional OTP styling
+   ============================================================================ */
+
+/* ============================================================================
+   EMAIL DISPLAY
+   ============================================================================ */
+
+.email-display {
+    background: var(--light-gray);
+    border-left: 4px solid var(--primary-red);
+    padding: 12px 14px;
+    border-radius: var(--border-radius);
+    margin-bottom: 20px;
+}
+
+.email-display p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--dark-text);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 500;
+}
+
+.email-display i {
+    color: var(--primary-red);
+    font-size: 16px;
+}
+
+#userEmail {
+    color: var(--primary-red);
+    font-weight: 600;
+    word-break: break-all;
+}
+
+/* ============================================================================
+   TIMER CONTAINER & TIMER BAR
+   ============================================================================ */
+
+.timer-container {
+    margin: 25px 0;
+    padding: 15px;
+    background: var(--light-gray);
+    border-radius: var(--border-radius);
+}
+
+.timer-info {
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.timer-info p {
+    font-size: 14px;
+    color: var(--dark-text);
+    margin: 0;
+    font-weight: 500;
+}
+
+.timer-info strong {
+    color: var(--primary-red);
+    font-weight: 700;
+}
+
+#timerSeconds {
+    font-weight: 700;
+    color: var(--primary-red);
+    display: inline-block;
+    min-width: 20px;
+}
+
+.timer-info i {
+    margin-right: 6px;
+}
+
+.timer-bar {
+    width: 100%;
+    height: 6px;
+    background: var(--border-color);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+.timer-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-red), #ff6b6b);
+    width: 100%;
+    transition: width 1s linear;
+    border-radius: 3px;
+}
+
+/* ============================================================================
+   RESEND BUTTON
+   ============================================================================ */
+
+.sign-in-btn.secondary {
+    background-color: transparent;
+    color: var(--primary-red);
+    border: 2px solid var(--primary-red);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-bottom: 20px;
+}
+
+.sign-in-btn.secondary:hover {
+    background-color: var(--primary-red);
+    color: var(--white);
+}
+
+.sign-in-btn.secondary i {
+    margin-right: 6px;
+}
+
+.sign-in-btn.secondary:disabled {
+    border-color: #cccccc;
+    color: #cccccc;
+    background-color: transparent;
+    cursor: not-allowed;
+}
+
+/* ============================================================================
+   HELP SECTION
+   ============================================================================ */
+
+.help-section {
+    margin-top: 25px;
+    padding: 20px;
+    background: var(--light-gray);
+    border-radius: var(--border-radius);
+    border-left: 4px solid var(--primary-red);
+}
+
+.help-item {
+    margin-bottom: 12px;
+    cursor: pointer;
+}
+
+.help-item:last-child {
+    margin-bottom: 0;
+}
+
+.help-item > summary {
+    padding: 12px 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--dark-text);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+    transition: var(--transition);
+}
+
+.help-item > summary:hover {
+    color: var(--primary-red);
+}
+
+.help-item > summary i {
+    font-size: 16px;
+    color: var(--primary-red);
+    transition: var(--transition);
+}
+
+.help-item[open] > summary i {
+    transform: rotate(180deg);
+}
+
+.help-item > summary::marker {
+    display: none;
+}
+
+.help-content {
+    padding: 12px 0 12px 26px;
+    font-size: 13px;
+    color: var(--light-text);
+    line-height: 1.6;
+    animation: fadeIn 0.3s ease;
+}
+
+.help-content p {
+    margin: 0;
+}
+
+.help-content ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.help-content li {
+    margin-bottom: 8px;
+    color: var(--light-text);
+}
+
+.help-content li:last-child {
+    margin-bottom: 0;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================================================
+   FORM FOOTER ENHANCEMENTS
+   ============================================================================ */
+
+.form-footer p {
+    font-size: 13px;
+    color: var(--light-text);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.form-footer a {
+    color: var(--primary-red);
+    text-decoration: none;
+    font-weight: 600;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.form-footer a:hover {
+    color: var(--dark-red);
+    text-decoration: underline;
+}
+
+.form-footer .separator {
+    color: var(--border-color);
+    font-weight: 300;
+}
+
+/* ============================================================================
+   INFO BOX LIGHT (FOR OTP PAGE)
+   ============================================================================ */
+
+.info-box-light {
+    background: #f0f7ff;
+    border-left: 4px solid var(--primary-red);
+    padding: 12px 14px;
+    border-radius: 4px;
+    margin-top: 25px;
+    font-size: 13px;
+    color: var(--dark-text);
+}
+
+.info-box-light p {
+    margin: 0;
+}
+
+.info-box-light i {
+    margin-right: 6px;
+    color: var(--primary-red);
+}
+
+/* ============================================================================
+   RESPONSIVE DESIGN FOR OTP
+   ============================================================================ */
+
+.timer-container {
+    margin: 25px 0;
+    padding: 15px;
+    background: var(--light-gray);
+    border-radius: var(--border-radius);
+}
+
+.timer-info {
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.timer-info p {
+    font-size: 14px;
+    color: var(--dark-text);
+    margin: 0;
+    font-weight: 500;
+}
+
+.timer-info strong {
+    color: var(--primary-red);
+    font-weight: 700;
+}
+
+.timer-info i {
+    margin-right: 6px;
+}
+
+.timer-bar {
+    width: 100%;
+    height: 6px;
+    background: var(--border-color);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+.timer-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-red), #ff6b6b);
+    width: 100%;
+    transition: width 1s linear;
+    border-radius: 3px;
+}
+
+/* ============================================================================
+   HELP SECTION
+   ============================================================================ */
+
+.help-section {
+    margin-top: 25px;
+    padding: 20px;
+    background: var(--light-gray);
+    border-radius: var(--border-radius);
+    border-left: 4px solid var(--primary-red);
+}
+
+.help-item {
+    margin-bottom: 12px;
+    cursor: pointer;
+}
+
+.help-item:last-child {
+    margin-bottom: 0;
+}
+
+.help-item > summary {
+    padding: 12px 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--dark-text);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+    transition: var(--transition);
+}
+
+.help-item > summary:hover {
+    color: var(--primary-red);
+}
+
+.help-item > summary i {
+    font-size: 16px;
+    color: var(--primary-red);
+    transition: var(--transition);
+}
+
+.help-item[open] > summary i {
+    transform: rotate(180deg);
+}
+
+.help-item > summary::marker {
+    display: none;
+}
+
+.help-content {
+    padding: 12px 0 12px 26px;
+    font-size: 13px;
+    color: var(--light-text);
+    line-height: 1.6;
+    animation: fadeIn 0.3s ease;
+}
+
+.help-content p {
+    margin: 0;
+}
+
+.help-content ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.help-content li {
+    margin-bottom: 8px;
+    color: var(--light-text);
+}
+
+.help-content li:last-child {
+    margin-bottom: 0;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================================================
+   FORM FOOTER ENHANCEMENTS
+   ============================================================================ */
+
+.form-footer p {
+    font-size: 13px;
+    color: var(--light-text);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.form-footer a {
+    color: var(--primary-red);
+    text-decoration: none;
+    font-weight: 600;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.form-footer a:hover {
+    color: var(--dark-red);
+    text-decoration: underline;
+}
+
+.form-footer .separator {
+    color: var(--border-color);
+    font-weight: 300;
+}
+
+/* ============================================================================
+   INFO BOX LIGHT (FOR OTP PAGE)
+   ============================================================================ */
+
+.info-box-light {
+    background: #f0f7ff;
+    border-left: 4px solid var(--primary-red);
+    padding: 12px 14px;
+    border-radius: 4px;
+    margin-top: 25px;
+    font-size: 13px;
+    color: var(--dark-text);
+}
+
+.info-box-light p {
+    margin: 0;
+}
+
+.info-box-light i {
+    margin-right: 6px;
+    color: var(--primary-red);
+}
+
+/* ============================================================================
+   RESPONSIVE DESIGN FOR OTP
+   ============================================================================ */
+
+@media (max-width: 768px) {
+    .email-display {
+        padding: 10px 12px;
+        margin-bottom: 18px;
+    }
+
+    .email-display p {
+        font-size: 13px;
+    }
+
+    .timer-container {
+        margin: 20px 0;
+        padding: 12px;
+    }
+
+    .timer-info p {
+        font-size: 13px;
+    }
+
+    .help-section {
+        margin-top: 20px;
+        padding: 15px;
+    }
+
+    .help-item > summary {
+        padding: 10px 0;
+        font-size: 13px;
+    }
+
+    .help-content {
+        padding: 10px 0 10px 26px;
+        font-size: 12px;
+    }
+
+    .info-box-light {
+        margin-top: 20px;
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+
+    .sign-in-btn.secondary {
+        margin-bottom: 15px;
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 480px) {
+    .email-display {
+        padding: 10px 10px;
+        margin-bottom: 16px;
+        border-left-width: 3px;
+    }
+
+    .email-display p {
+        font-size: 12px;
+        gap: 8px;
+    }
+
+    .email-display i {
+        font-size: 14px;
+    }
+
+    .timer-container {
+        margin: 15px 0;
+        padding: 12px;
+    }
+
+    .timer-info p {
+        font-size: 12px;
+    }
+
+    .timer-bar {
+        height: 5px;
+        margin-top: 8px;
+    }
+
+    .sign-in-btn.secondary {
+        padding: 12px;
+        font-size: 13px;
+        margin-bottom: 15px;
+        border-width: 2px;
+    }
+
+    .sign-in-btn.secondary i {
+        margin-right: 4px;
+        font-size: 14px;
+    }
+
+    .help-section {
+        margin-top: 15px;
+        padding: 12px;
+        border-left-width: 3px;
+    }
+
+    .help-item > summary {
+        padding: 8px 0;
+        font-size: 12px;
+        gap: 8px;
+    }
+
+    .help-item > summary i {
+        font-size: 14px;
+    }
+
+    .help-content {
+        padding: 8px 0 8px 26px;
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
+    .help-content li {
+        margin-bottom: 6px;
+    }
+
+    .form-footer p {
+        font-size: 12px;
+        gap: 10px;
+    }
+
+    .form-footer a {
+        font-size: 12px;
+        gap: 4px;
+    }
+
+    .info-box-light {
+        margin-top: 15px;
+        padding: 10px;
+        font-size: 11px;
+    }
+}

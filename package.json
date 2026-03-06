@@ -1,0 +1,34 @@
+{
+  "name": "mfa-system",
+  "version": "1.0.0",
+  "description": "Enterprise-Grade Multi-Factor Authentication System with TOTP",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "echo \"No tests configured yet\""
+  },
+  "keywords": [
+    "authentication",
+    "mfa",
+    "2fa",
+    "totp",
+    "otp",
+    "security"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "bwip-js": "^4.8.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.0.0",
+    "express": "^4.18.0",
+    "express-rate-limit": "^6.0.0",
+    "express-session": "^1.17.0",
+    "mysql2": "^3.0.0",
+    "nodemailer": "^8.0.1",
+    "qrcode": "^1.5.0",
+    "speakeasy": "^2.0.0"
+  }
+}

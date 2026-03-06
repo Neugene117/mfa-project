@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Two-Factor Authentication - MFA System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/mfa-split-login.css">
+    <link rel="stylesheet" href="/css/otp-styles.css">
+</head>
+<body class="login-page">
+    <div class="auth-container">
+        <div class="login-card">
+            <!-- Left Section: OTP Form -->
+            <div class="login-form-section">
+                <div class="form-header">
+                    <div class="lock-icon">
+                        <i class="fas fa-envelope-open"></i>
+                    </div>
+                    <h1>Verify Your Identity</h1>
+                    <p class="subtitle">Enter the 6-digit code sent to your email</p>
+                </div>
+
+                <form id="otpForm" class="login-form">
+                    <!-- Email Display -->
+                    <div class="email-display">
+                        <p>
+                            <i class="fas fa-envelope"></i>
+                            <span id="userEmail">your@email.com</span>
+                        </p>
+                    </div>
+
+                    <!-- OTP Input -->
+                    <div class="form-group">
+                        <div class="input-wrapper">
+                            <span class="input-icon">
+                                <i class="fas fa-keyboard"></i>
+                            </span>
+                            <input 
+                                type="text" 
+                                id="otp" 
+                                name="otp" 
+                                placeholder="000000"
+                                maxlength="6"
+                                pattern="\d{6}"
+                                required
+                                inputmode="numeric"
+                                autocomplete="off"
+                            >
+                        </div>
+                        <small class="input-helper">6-digit code sent to your email</small>
+                        <span class="error-message" id="otpError"></span>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="sign-in-btn">
+                        <span id="submitText">VERIFY CODE</span>
+                        <span id="submitSpinner" class="spinner" style="display: none;">
+                            <i class="fas fa-spinner fa-spin"></i>
+                        </span>
+                    </button>
+
+                    <!-- Form Message -->
+                    <div class="form-message" id="message"></div>
+                </form>
+
+                <!-- Timer -->
+                <div class="timer-container">
+                    <div class="timer-info">
+                        <p>
+                            <i class="fas fa-hourglass-end"></i>
+                            Code expires in <strong id="timeRemaining">1</strong>:<span id="timerSeconds">00</span>
+                        </p>
+                    </div>
+                    <div class="timer-bar">
+                        <div class="timer-fill" id="timerFill"></div>
+                    </div>
+                </div>
+
+                <!-- Resend Button -->
+                <button type="button" class="sign-in-btn secondary" id="resendBtn">
+                    <i class="fas fa-redo"></i> RESEND CODE
+                </button>
+
+                <!-- Help Section -->
+                <div class="help-section">
+                    <details class="help-item">
+                        <summary>
+                            <i class="fas fa-question-circle"></i>
+                            Didn't receive the code?
+                        </summary>
+                        <div class="help-content">
+                            <p>Check your spam or junk folder. If you still don't see it, try requesting a new code using the "Resend Code" button below.</p>
+                        </div>
+                    </details>
+
+                    <details class="help-item">
+                        <summary>
+                            <i class="fas fa-exclamation-circle"></i>
+                            Code not working?
+                        </summary>
+                        <div class="help-content">
+                            <ul>
+                                <li>Make sure you copied the code correctly with no extra spaces</li>
+                                <li>Check that you're using the most recent code sent to your email</li>
+                                <li>Email codes expire after 10 minutes - request a new one if needed</li>
+                                <li>Try refreshing the page if you're having issues</li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <details class="help-item">
+                        <summary>
+                            <i class="fas fa-info-circle"></i>
+                            Why email verification?
+                        </summary>
+                        <div class="help-content">
+                            <p>Email-based verification adds an extra security layer to your account. It confirms that you have access to your registered email address, protecting your account from unauthorized access.</p>
+                        </div>
+                    </details>
+                </div>
+
+                <!-- Action Links -->
+                <div class="form-footer">
+                    <p>
+                        <a href="/login.html"><i class="fas fa-arrow-left"></i> Back to Login</a>
+                        <span class="separator">•</span>
+                        <a href="#" onclick="logout(event)"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Right Section: Information Panel -->
+            <div class="info-section">
+                <div class="info-content">
+                    <h2>Email Verification</h2>
+                    <p class="info-description">
+                        Verify your identity with a secure code sent directly to your registered email address. This protects your account from unauthorized access while keeping the verification process simple and secure.
+                    </p>
+
+                    <div class="security-features">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="feature-text">
+                                <h4>Email Based</h4>
+                                <p>Unique code sent directly to your registered email</p>
+                            </div>
+                        </div>
+
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="feature-text">
+                                <h4>Time Limited</h4>
+                                <p>Codes expire after 10 minutes for maximum security</p>
+                            </div>
+                        </div>
+
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-lock"></i>
+                            </div>
+                            <div class="feature-text">
+                                <h4>Easy Access</h4>
+                                <p>No app installation required - just check your email</p>
+                            </div>
+                        </div>
+
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-check-double"></i>
+                            </div>
+                            <div class="feature-text">
+                                <h4>One Time Use</h4>
+                                <p>Each code can only be used once for added security</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-box-light">
+                        <p><i class="fas fa-lightbulb"></i> <strong>Pro Tip:</strong> Keep your email account secure and consider enabling two-factor authentication on your email as well.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/otp.js"></script>
+</body>
+</html>
